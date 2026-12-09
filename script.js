@@ -172,7 +172,13 @@ if (productsAllGrid) {
     card.className = 'product-card reveal visible';
     card.innerHTML = `
       <div class="product-img">
-        <img class="product-photo" src="Indumentaria tienda web/${product.images[currentImageIndex]}" alt="${product.name}" loading="lazy"/>
+        <img
+          class="product-photo"
+          src="Indumentaria tienda web/${product.images[currentImageIndex]}"
+          alt="${product.name} - Indumentaria femenina LAS GARCIAS"
+          loading="lazy"
+          decoding="async"
+        />
         ${product.images.length > 1 ? `
           <div class="product-gallery-controls" aria-label="Vistas de ${product.name}">
             <button type="button" class="gallery-arrow prev" aria-label="Imagen anterior">‹</button>
@@ -186,7 +192,7 @@ if (productsAllGrid) {
       </div>
       <div class="product-info">
         <h3>${product.name}</h3>
-        <p>Consultá disponibilidad por WhatsApp</p>
+        <p>Indumentaria femenina | LAS GARCIAS</p>
       </div>
     `;
 
@@ -196,6 +202,8 @@ if (productsAllGrid) {
       const counter = card.querySelector('.gallery-counter');
       const prevBtn = card.querySelector('.gallery-arrow.prev');
       const nextBtn = card.querySelector('.gallery-arrow.next');
+      prevBtn.setAttribute('aria-label', `Imagen anterior de ${product.name}`);
+      nextBtn.setAttribute('aria-label', `Imagen siguiente de ${product.name}`);
 
       const updateImage = () => {
         imageEl.src = `Indumentaria tienda web/${product.images[currentImageIndex]}`;
