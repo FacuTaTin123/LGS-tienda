@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://facutatin123.github.io/tiendeishon/sitemap.xml
+Sitemap: https://facutatin123.github.io/LGS-tienda/sitemap.xml
