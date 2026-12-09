@@ -149,9 +149,10 @@
       overflow: hidden; padding: 14px 0;
     }
     .strip-inner {
-      display: flex; gap: 60px; white-space: nowrap;
+      display: flex; width: max-content; white-space: nowrap;
       animation: marquee 22s linear infinite;
     }
+    .strip-group { display: flex; align-items: center; gap: 60px; padding-right: 60px; }
     .strip span {
       font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
       font-weight: 500; flex-shrink: 0;
@@ -623,4 +624,5 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .strip-inner { animation: marquee 22s linear infinite !important; }
     }
