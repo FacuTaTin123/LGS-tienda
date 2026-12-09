@@ -32,20 +32,6 @@ if (menuBtn && mobileNav) {
   });
 }
 
-// Duplicar la tira para que el desplazamiento sea continuo y sin saltos.
-const stripInner = document.querySelector('.strip-inner');
-if (stripInner && !stripInner.dataset.loopReady) {
-  const firstGroup = document.createElement('div');
-  firstGroup.className = 'strip-group';
-  while (stripInner.firstChild) firstGroup.appendChild(stripInner.firstChild);
-  stripInner.appendChild(firstGroup);
-
-  const secondGroup = firstGroup.cloneNode(true);
-  secondGroup.setAttribute('aria-hidden', 'true');
-  stripInner.appendChild(secondGroup);
-  stripInner.dataset.loopReady = 'true';
-}
-
 // Animaciones scroll con IntersectionObserver
 const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
 if ('IntersectionObserver' in window) {

@@ -150,20 +150,27 @@
     }
     .strip-inner {
       display: flex; width: max-content; white-space: nowrap;
-      animation: marquee 22s linear infinite;
+      animation: marquee 42s linear infinite;
     }
-    .strip-group { display: flex; align-items: center; gap: 60px; padding-right: 60px; }
+    .strip-group { display: flex; align-items: center; gap: 0; padding-right: 36px; }
     .strip span {
-      font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
-      font-weight: 500; flex-shrink: 0;
+      font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+      font-weight: 500; flex-shrink: 0; margin: 0 22px;
     }
-    .strip span.dot { color: var(--earth); }
+    .strip span.dot { color: var(--earth); margin: 0 10px; }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 700px) {
+      .strip { padding: 12px 0; }
+      .strip-inner { animation-duration: 52s; }
+      .strip-group { padding-right: 24px; }
+      .strip span { font-size: 9px; letter-spacing: .16em; margin: 0 14px; }
+      .strip span.dot { margin: 0 7px; }
+    }
 
     /* ============================================================
        SECTION COMÚN
     ============================================================ */
-    section { padding: 100px 80px; }
+    section { padding: 112px 80px; }
     .section-label {
       font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
       color: var(--earth2); font-weight: 600; margin-bottom: 16px;
@@ -580,16 +587,16 @@
       .hero-text { gap: 20px; }
       .hero-sub { font-size: 13px; }
       .hero-visual { min-height: 260px; }
-      section { padding: 48px 18px; }
-      .section-header { gap: 18px; margin-bottom: 28px; }
+      section { padding: 64px 20px; }
+      .section-header { gap: 22px; margin-bottom: 40px; }
       .section-title { font-size: clamp(27px, 8vw, 36px); }
       .section-sub { font-size: 13px; }
       .link-underline { font-size: 10px; }
-      .cats-grid { gap: 10px; }
+      .cats-grid { gap: 14px; }
       .cat-card { aspect-ratio: 4 / 5; }
       .cat-card-content h3 { font-size: clamp(15px, 4vw, 20px); }
       .cat-card-content a { font-size: 9px; }
-      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
       .product-img { margin-bottom: 10px; }
       .product-badge { top: 8px; left: 8px; padding: 4px 7px; font-size: 8px; }
       .product-info h3 { font-size: 13px; line-height: 1.35; }
@@ -599,7 +606,7 @@
       .product-gallery-controls { top: 8px; right: 8px; gap: 5px; padding: 4px 6px; }
       .gallery-arrow { width: 28px; height: 28px; }
       .product-fotito { max-width: 100%; }
-      #sobre { padding: 56px 18px; }
+      #sobre { padding: 64px 20px; }
       .sobre-inner { gap: 28px; }
       .sobre-body { font-size: 14px; }
       .sobre-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -609,7 +616,7 @@
       .temporada-visual { min-height: 240px; }
       .temporada-text { padding: 40px 20px; }
       .ig-grid { gap: 4px; margin: 28px 0; }
-      #cta-final { padding: 56px 18px; }
+      #cta-final { padding: 64px 20px; }
       .btn-wa-big { width: 100%; justify-content: center; padding: 17px 18px; font-size: 11px; }
       footer { padding: 48px 20px 24px; }
       .footer-grid { gap: 30px; margin-bottom: 32px; }
@@ -624,5 +631,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .strip-inner { animation: marquee 22s linear infinite !important; }
+      .strip-inner { animation: marquee 42s linear infinite !important; }
+      @media (max-width: 700px) { .strip-inner { animation-duration: 52s !important; } }
     }
