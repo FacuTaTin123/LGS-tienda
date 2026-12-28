@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://facutatin123.github.io/LGS-tienda/sitemap.xml
+Sitemap: https://lgs-tienda.lasgarcias.workers.dev/sitemap.xml
